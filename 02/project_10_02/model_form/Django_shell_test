@@ -1,0 +1,31 @@
+# 3. Utwórz przykładowe dane:
+from model_form.models import Category, Article
+
+category1 = Category.objects.create(name='Technologia')
+category2 = Category.objects.create(name='Sport')
+
+Article.objects.create(title="Lewandowski dominuje w USA", content="Niewiarygodny mecz Lewego - strzelił hat-tricka przeciwko drużynie Messiego", category=category2)
+Article.objects.create(title="Szef Nvidia rezygnuje ze stanowiska", content="Po ujawnieniu skandalu CEO Nvidia rezygnuje ze stanowwiska", category=category1)
+Article.objects.create(title="Szef Nvidia przywrócony", content="Rada nadzorcza pod naciskiem Białego Domu i giełdy przywraca byłego prezesa na stanowisko", category=category1)
+Article.objects.create(title="Cracovia triumfuje", content="Cracova wygrywa 1:0 z Koroną Kielce w poniedziałkowym meczu", category=category2)
+Article.objects.create(title="Klapa w skokach", content="Nasi skoczkowie znowu z nieudanym występem w Pucharze Świata. Tomasiak poza finałową 30tką", category=category2)
+
+# 4. Pobierz wszystkie artykuły przypisane do kategorii:
+for article in category2.article_set.all():
+    print(article.title)
+
+# 5. Sprawdź, ile artykułów jest w bazie
+Article.objects.count()
+
+# 6. Weryfikacja metod __str__
+categories = Category.objects.all()
+for category in categories:
+	print(category)
+
+articles = Article.objects.all()
+for article in articles:
+	print(article)
+
+# 7. Usuń kategorię i sprawdź, czy artykuły również zostały usunięte
+Category.objects.get(name='Technologia').delete()
+Article.objects.count()

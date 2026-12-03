@@ -1,0 +1,5 @@
+Article.objects.create(title="Robert znowu strzela", content="Strzela ciągle gole teraz w USA", published_at="2026-12-01")
+Article.objects.create(title="Robert z 2 golami dla Barcelony", content="Nasz reprezentant strzela teraz gole dla drużyny z Katalonii", published_at="2023-10-13")
+Article.objects.create(title="Wykorzystanie AI w Django", content="Teraz możesz korzystać z agentów w Django", published_at="2026-07-19")
+Article.objects.create(title="Django w Cursor", content="Jak korzystać z Django w Cursorze", published_at="2024-07-19")
+Article.objects.create(title="Wykorzystaj Covid do nauki Django", content="Naucz się programować podczas kwarantanny", published_at="2020-05-09")quit
